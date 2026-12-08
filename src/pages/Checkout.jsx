@@ -103,10 +103,6 @@ const Checkout = () => {
       setErrorMsg('Please enter your primary phone number');
       return;
     }
-    if (!address.altPhone.trim()) {
-      setErrorMsg('Please enter an alternative contact phone number');
-      return;
-    }
     if (!address.street.trim()) {
       setErrorMsg('Please enter your complete delivery street address (Door No, Building, Landmark)');
       return;
@@ -382,13 +378,13 @@ const Checkout = () => {
 
                     <div className="form-field-group">
                       <label className="form-label" style={{ fontWeight: 600 }}>
-                        Alternative Phone Number <span style={{ color: 'var(--strawberry)' }}>*</span>
+                        Alternative Phone Number{' '}
+                        <span style={{ fontWeight: 400, color: 'var(--text-muted)', fontSize: '0.85rem' }}>(Optional)</span>
                       </label>
                       <div style={{ position: 'relative' }}>
                         <input
                           type="tel"
                           name="altPhone"
-                          required
                           placeholder="+91 98765 09876 (Alternate contact)"
                           value={address.altPhone}
                           onChange={handleInputChange}
