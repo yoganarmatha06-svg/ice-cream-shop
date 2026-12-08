@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Render backend URL (configured from Vercel env or default deployed URL)
 export const BACKEND_URL =
-  import.meta.env.VITE_API_URL || 'https://ice-cream-shop-rpze.onrender.com';
+  import.meta.env.VITE_API_URL || 'https://ice-cream-shop-1-xyps.onrender.com';
 
 // Use local proxy in dev, direct Render backend URL in production
 const API_BASE = import.meta.env.DEV

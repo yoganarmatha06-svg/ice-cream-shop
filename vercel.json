@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://ice-cream-shop-rpze.onrender.com/api/:path*"
+      "destination": "https://ice-cream-shop-1-xyps.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://ice-cream-shop-rpze.onrender.com/uploads/:path*"
+      "destination": "https://ice-cream-shop-1-xyps.onrender.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
