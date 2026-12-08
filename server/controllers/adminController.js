@@ -1009,7 +1009,7 @@ export const updateAdminProfile = async (req, res) => {
 export const resetSampleData = async (req, res) => {
   try {
     const { seedDatabase } = await import('../seedData.js');
-    await seedDatabase();
+    await seedDatabase(true);
     res.json({
       success: true,
       message: 'Artisanal database seeded successfully with 12 categories and 18 flavours!',

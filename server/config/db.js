@@ -1,11 +1,10 @@
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 
 let mongoMemoryServer = null;
 
 export const connectDB = async () => {
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/scoop_dreams';
-  
+
   try {
     // Try connecting to provided URI with a 10s timeout for cloud Atlas connections
     const conn = await mongoose.connect(uri, {
@@ -16,6 +15,7 @@ export const connectDB = async () => {
   } catch (err) {
     console.warn(` Could not connect to MongoDB at ${uri} (${err.message}). Launching embedded in-memory MongoDB engine...`);
     try {
+      const { MongoMemoryServer } = await import('mongodb-memory-server');
       mongoMemoryServer = await MongoMemoryServer.create();
       const memUri = mongoMemoryServer.getUri();
       const conn = await mongoose.connect(memUri);

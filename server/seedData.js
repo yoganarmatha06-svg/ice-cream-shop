@@ -8,8 +8,19 @@ import Flavor from './models/Flavor.js';
 import IceCream from './models/IceCream.js';
 import Order from './models/Order.js';
 
-export const seedDatabase = async () => {
+export const seedDatabase = async (force = false) => {
   try {
+    if (!force) {
+      const [adminCount, productCount] = await Promise.all([
+        Admin.countDocuments(),
+        Product.countDocuments(),
+      ]);
+      if (adminCount > 0 && productCount > 0) {
+        console.log(' Database already initialized — preserving existing Atlas data.');
+        return;
+      }
+    }
+
     console.log(' Seeding fresh Scoop Dreams artisan database with Vanilla & new flavours...');
 
     // 1. Seed Admin and User Collections
